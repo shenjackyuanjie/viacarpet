@@ -7,8 +7,8 @@
 - Linux x86_64，Temurin 25.0.5.1+2，Gradle Wrapper 9.2.1。Velocity 4.3.0 build 44（[PaperMC 元数据](https://fill.papermc.io/v3/projects/velocity/versions/4.3.0/builds/44)，上游 `4d93ece`），仅绑定回环地址。
 - ViaVersion `5.12.2-20261027.145713-12` 和 ViaBackwards `5.12.2-20261027.152513-13` 均为 5.12.2-SNAPSHOT。目标环境未给两者的时间戳或文件哈希，不能据此断言字节级一致。隔离环境未装其他生产插件，Via 默认后端协议显式选为 754；没有复刻生产最低协议限制。
 - P0–P3 的 [Actions](https://github.com/shenjackyuanjie/viacarpet/actions) 均成功。P3 [运行 49140021982](https://github.com/shenjackyuanjie/viacarpet/actions/runs/49140021982) 对应提交 `023556d`，已下载并检查 artifact ZIP 摘要、内附 SHA-256 和本地 JAR 的逐字节一致性。JAR SHA-256：`649901f55dddac0c1c8c8d5a5cfc81b8b6409ab56cbc06f2fab22189c91a7446`。其他提交以各自的 .sha256 为准。
-- P4 调试 JAR（配置模板注释更新后）的本地构建 SHA-256：`ed5b68ac04b878a6716425b857f11e116be0447e6b0a0df143576d281336058f`。
-- 最终 JAR 仅含插件 class、清单、velocity-plugin.json 及默认 config.toml。无 Minecraft、Velocity、ViaVersion 或测试依赖。版本号和文件名不代表已发布 Tag。
+- P4 许可证变更前的历史调试 JAR（配置模板注释更新后）的本地构建 SHA-256：`ed5b68ac04b878a6716425b857f11e116be0447e6b0a0df143576d281336058f`。
+- 当前 JAR 仅含插件 class、清单、velocity-plugin.json、默认 config.toml，以及 `META-INF/LICENSE` 和 `META-INF/COPYING`（LGPL 第 3 版及其所引用的 GPL 第 3 版正文）。无 Minecraft、Velocity、ViaVersion 或测试依赖。版本号和文件名不代表已发布 Tag。
 
 ### 自动化测试
 

@@ -29,4 +29,4 @@ The bridge never fabricates a HELLO. It preserves physical rule keys across mana
 
 To roll back, use `block` and restart. Removing the JAR and restarting restores the original cross-version incompatibility.
 
-Original code: [MIT](LICENSE). Gradle Wrapper: [Apache-2.0](gradle/wrapper/LICENSE.txt).
+Original code: [LGPL-3.0-only](LICENSE), version 3 only. [COPYING](COPYING) includes the GPL v3 terms incorporated by the LGPL; the project is not licensed under GPL alone. Gradle Wrapper: [Apache-2.0](gradle/wrapper/LICENSE.txt).

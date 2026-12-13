@@ -26,6 +26,8 @@ jobs:
         run: |
           cd build/libs
           jar tf ViaCarpet-0.1.0.jar | grep '^velocity-plugin.json$'
+          unzip -p ViaCarpet-0.1.0.jar META-INF/LICENSE | cmp - ../../LICENSE
+          unzip -p ViaCarpet-0.1.0.jar META-INF/COPYING | cmp - ../../COPYING
           sha256sum ViaCarpet-0.1.0.jar > ViaCarpet-0.1.0.jar.sha256
       - uses: actions/upload-artifact@v4
         with:

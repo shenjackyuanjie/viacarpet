@@ -36,4 +36,4 @@ mode = "block"
 - 不承诺任意 Carpet fork、其他协议版本或切服时清空客户端旧规则。其他插件如重写事件决定可能影响结果。
 - 异常先改回 `block` 并重启。移除 JAR 并重启可完全回滚，但原有跨版本断线风险也会恢复。
 
-原创代码采用 [MIT](LICENSE)。Gradle Wrapper 由 Gradle 9.2.1 生成，适用 [Apache-2.0](gradle/wrapper/LICENSE.txt)。
+原创代码采用 [LGPL-3.0-only](LICENSE)，即仅限 GNU LGPL 第 3 版。[COPYING](COPYING) 附有 LGPL 所引用的 GPL 第 3 版正文，不代表本项目改用 GPL。Gradle Wrapper 由 Gradle 9.2.1 生成，适用 [Apache-2.0](gradle/wrapper/LICENSE.txt)。
