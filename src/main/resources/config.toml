@@ -1,0 +1,9 @@
+# Velocity registered server names, not hostnames. No backend is selected by default.
+# Restart the proxy after changes.
+[general]
+enabled = true
+debug = false
+
+# One table per legacy backend. Start with "block".
+# [backends.example]
+# mode = "block"
