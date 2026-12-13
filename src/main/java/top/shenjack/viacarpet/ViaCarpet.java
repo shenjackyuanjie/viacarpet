@@ -2,6 +2,8 @@ package top.shenjack.viacarpet;
 
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.connection.DisconnectEvent;
+import com.velocitypowered.api.event.player.ServerPostConnectEvent;
 import com.velocitypowered.api.event.connection.PluginMessageEvent;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
@@ -19,6 +21,7 @@ public final class ViaCarpet {
     private final Logger logger;
     private final Path directory;
     private BridgeConfig config;
+    private CarpetBridge bridge;
 
     @Inject
     public ViaCarpet(ProxyServer proxy, Logger logger, @DataDirectory Path directory) {
@@ -42,6 +45,7 @@ public final class ViaCarpet {
         config.backends().keySet().forEach(name -> {
             if (proxy.getServer(name).isEmpty()) logger.warn("Unknown backend name: {}", name);
         });
+        bridge = new CarpetBridge(logger, config.debug());
         proxy.getChannelRegistrar().register(CHANNEL);
     }
 
@@ -61,6 +65,20 @@ public final class ViaCarpet {
         if (mode == BridgeConfig.Mode.PASSTHROUGH) return;
 
         event.setResult(PluginMessageEvent.ForwardResult.handled());
-        if (config.debug()) logger.info("BLOCK {} protocol={}", fromClient ? "C2S" : "S2C", protocol);
+        if (mode == BridgeConfig.Mode.TRANSLATE) {
+            bridge.handle(player, server, fromClient, event.getData());
+        } else if (config.debug()) {
+            logger.info("BLOCK {} protocol={}", fromClient ? "C2S" : "S2C", protocol);
+        }
+    }
+
+    @Subscribe(async = false)
+    public void connected(ServerPostConnectEvent event) {
+        if (bridge != null) bridge.connected(event.getPlayer());
+    }
+
+    @Subscribe(async = false)
+    public void disconnect(DisconnectEvent event) {
+        if (bridge != null) bridge.disconnect(event.getPlayer());
     }
 }
