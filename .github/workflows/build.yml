@@ -1,0 +1,40 @@
+name: Build ViaCarpet
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+      - run: ./gradlew --no-daemon clean build
+      - name: Check plugin and write checksum
+        run: |
+          cd build/libs
+          jar tf ViaCarpet-0.1.0.jar | grep '^velocity-plugin.json$'
+          sha256sum ViaCarpet-0.1.0.jar > ViaCarpet-0.1.0.jar.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ViaCarpet-${{ github.sha }}
+          path: build/libs/ViaCarpet-0.1.0.jar*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit
+          path: build/reports/tests/test
+          if-no-files-found: ignore

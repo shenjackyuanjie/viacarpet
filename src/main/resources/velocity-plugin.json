@@ -1,0 +1,9 @@
+{
+  "id": "viacarpet",
+  "name": "ViaCarpet",
+  "version": "${version}",
+  "description": "Legacy Carpet handshake and rules bridge for Velocity",
+  "authors": ["shenjack"],
+  "main": "top.shenjack.viacarpet.ViaCarpet",
+  "dependencies": []
+}
