@@ -20,6 +20,7 @@ dependencies {
     val velocity = "com.velocitypowered:velocity-api:4.3.0"
     compileOnly(velocity)
     testImplementation(velocity)
+    testImplementation("net.kyori:adventure-nbt:5.2.0")
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

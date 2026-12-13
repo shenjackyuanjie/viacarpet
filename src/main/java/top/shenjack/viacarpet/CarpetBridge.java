@@ -80,6 +80,12 @@ final class CarpetBridge {
                 return;
             }
             if (data.length == 0) return;
+            if (data[0] == 1 && active && greeted == server && current(server)) {
+                var result = RulesCodec.translate(data);
+                if (debug) logger.info("S2C DATA rules={} filtered={}", result.rules(), result.filtered());
+                if (result.payload() != null && current(server)) send(player, result.payload(), "S2C Rules");
+                return;
+            }
             if (data[0] == 69 && server != greeted && server != pending) {
                 byte[] hi = Greeting.HI.modern(Greeting.HI.readLegacy(data));
                 if (current(server)) {
