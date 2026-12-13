@@ -5,5 +5,6 @@ enabled = true
 debug = false
 
 # One table per legacy backend. Start with "block".
+# Modes: block, translate, passthrough. Protocol 754 always passes through.
 # [backends.example]
 # mode = "block"

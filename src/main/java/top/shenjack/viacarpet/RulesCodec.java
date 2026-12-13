@@ -139,4 +139,3 @@ final class RulesCodec {
         budget -= (int) bytes;
     }
 }
-

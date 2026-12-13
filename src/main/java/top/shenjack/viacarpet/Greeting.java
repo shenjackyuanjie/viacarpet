@@ -97,4 +97,3 @@ enum Greeting {
         if (!valid) throw new IOException("Invalid Carpet payload");
     }
 }
-

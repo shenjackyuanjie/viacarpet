@@ -138,4 +138,3 @@ final class CarpetBridge {
         return false;
     }
 }
-
