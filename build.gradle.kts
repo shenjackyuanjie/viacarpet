@@ -36,6 +36,6 @@ tasks.processResources {
 }
 
 tasks.jar {
-    from("LICENSE", "COPYING") { into("META-INF") }
+    from(files("LICENSE", "COPYING")) { into("META-INF") }
     manifest.attributes["Implementation-Version"] = project.version
 }
